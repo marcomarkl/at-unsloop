@@ -36,6 +36,7 @@ REGELN = {
     "kontrast": "Kontrastfigur, prüfen ob sie nötig ist (Häufung meiden)",
     "verbindungswort": "mehrere Absätze beginnen mit Verbindungswörtern",
     "doppelpunkt-pointe": "Doppelpunkt als Pointe, besser als ganzer Satz",
+    "stichwortliste": "Stichwörter vor Doppelpunkt ohne Verb, besser ein Satz mit Verb",
     "floskel": "Floskel oder Chat-Rest, meist streichbar",
     "ueberleitungsfrage": "rhetorische Überleitungsfrage, besser direkt sagen",
     "inline-header": "Liste mit fettem Schlagwort und Doppelpunkt",
@@ -202,6 +203,53 @@ RE_DOPPELPUNKT_POINTE = re.compile(
     r"|Bedeutet|Sprich|Konkret|Mit anderen Worten|Übersetzt|Unterm Strich)\s?:"
 )
 
+# Stichwortliste statt Satz: Hauptwörter, mit Komma oder „oder“ gereiht, vor
+# einem Doppelpunkt, nach dem ein ganzer Satz folgt. Verben sind klein
+# geschrieben, daher gilt ein Abschnitt nur dann als verblos, wenn jedes klein
+# geschriebene Wort ein Funktionswort ist. Listenpunkte, Überschriften und
+# Tabellen sind ausgenommen, dort sind Stichwörter vor Doppelpunkt üblich.
+# Ein Zeilenanfang zählt nur als Satzanfang, wenn die Zeile einen Absatz
+# beginnt oder die vorige Zeile mit einem Satzzeichen endet, sonst würden
+# umbrochene Sätze falsch gemeldet.
+RE_STICHWORTLISTE = re.compile(r"(?:^\s*|(?<=[.!?] ))([^.!?:\n]{3,160}?):\s+(\S[^\n]*)")
+RE_STICHWORT_GLIED = re.compile(r",\s*|\s+(?:oder|und|sowie)\s+")
+RE_STICHWORT_WORT = re.compile(r"[A-Za-zÄÖÜäöüß-]+")
+STICHWORT_KLEIN = set(
+    "der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner"
+    " und oder sowie bzw an am auf aus bei beim mit nach von vom zu zum zur für über unter vor"
+    " im in ins um ohne gegen durch bis zwischen neben hinter mein meine meinen meinem meiner"
+    " dein deine unser unsere unseren unserem unserer ihr ihre ihren ihrem ihrer sein seine"
+    " seinen seinem seiner euer eure".split()
+)
+STICHWORT_EINLEITUNG = {"Ob", "Egal", "Ganz"}
+
+
+def stichwortlisten(maske: str, satzanfang: bool = True) -> list[tuple[int, int]]:
+    s = maske.strip()
+    if not s or s[0] in "#|-*+" or re.match(r"\d+[.)]\s", s) or "**" in s:
+        return []
+    funde = []
+    for m in RE_STICHWORTLISTE.finditer(maske):
+        vor, nach = m.group(1).strip(), m.group(2)
+        if not satzanfang and not maske[:m.start(1)].strip():
+            continue
+        if not vor or not re.search(r",|\boder\b", vor):
+            continue
+        if len(RE_STICHWORT_GLIED.split(vor)) < 2 or re.search(r"\d", vor):
+            continue
+        woerter = RE_STICHWORT_WORT.findall(vor)
+        if not 2 <= len(woerter) <= 14 or not woerter[0][0].isupper():
+            continue
+        if woerter[0] in STICHWORT_EINLEITUNG:
+            continue
+        if any(w[0].islower() and w not in STICHWORT_KLEIN for w in woerter):
+            continue
+        if not nach[0].isupper() or len(RE_STICHWORT_WORT.findall(nach)) < 3:
+            continue
+        funde.append((m.start(1), m.end(1) + 1))
+    return funde
+
+
 RE_FLOSKEL = re.compile(
     r"\b(?:Kurz gesagt|Kurzum|Der Punkt ist|Ehrlich gesagt|Es ist wichtig zu (?:beachten|betonen)"
     r"|Es ist erwähnenswert|Erwähnenswert ist|Es sei darauf hingewiesen"
@@ -323,6 +371,7 @@ def pruefe_text(
     erste_fett: tuple[int, str, int, int] | None = None
     woerter_gesamt = 0
 
+    vorige_zeile = ""
     for eintrag in aktiv:
         if eintrag is None:
             neuer_absatz = True
@@ -331,6 +380,8 @@ def pruefe_text(
         if not roh.strip():
             neuer_absatz = True
             continue
+        satzanfang = neuer_absatz or vorige_zeile.rstrip().endswith((".", "!", "?", ":"))
+        vorige_zeile = roh
 
         maske = maskiere(roh, zitate=True)
         maske_ohne_zitat = maskiere(roh, zitate=False)
@@ -376,6 +427,9 @@ def pruefe_text(
 
         for m in RE_DOPPELPUNKT_POINTE.finditer(maske):
             melde(nr, "doppelpunkt-pointe", roh, m.start(), m.end())
+        if not ist_ueberschrift:
+            for a, b in stichwortlisten(maske, satzanfang):
+                melde(nr, "stichwortliste", roh, a, b)
         for m in RE_FLOSKEL.finditer(maske):
             melde(nr, "floskel", roh, m.start(), m.end())
         for m in RE_UEBERLEITUNGSFRAGE.finditer(maske):

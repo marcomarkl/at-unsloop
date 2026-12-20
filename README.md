@@ -1,6 +1,6 @@
 # at-unsloop
 
-Ein Plugin mit Schreibregeln für deutsche Texte, die veröffentlicht oder weitergegeben werden. Es sorgt für österreichisches Deutsch ohne Gedankenstriche, richtet Ton und Form nach Zweck und Zielgruppe und vermeidet die Muster, an denen man maschinell erzeugte Texte erkennt.
+Ein Plugin mit Schreibregeln für deutsche Texte, die andere lesen sollen, auch solange sie erst als Entwurf vorliegen. Es sorgt für österreichisches Deutsch ohne Gedankenstriche, richtet Ton und Form nach Zweck und Zielgruppe und vermeidet die Muster, an denen man maschinell erzeugte Texte erkennt.
 
 Das Plugin enthält einen einzigen Skill im offenen SKILL.md-Format. Als Plugin läuft es in der Claude-App, in Cowork, in Claude Code, in Codex und in der ChatGPT-Desktop-App. In ChatGPT im Browser wird der Skill als ZIP hochgeladen.
 
@@ -22,7 +22,7 @@ Im Skill-Ordner liegen:
 | Datei | Inhalt |
 |---|---|
 | `SKILL.md` | Kernregeln, werden bei jedem Auslösen geladen |
-| `references/ueberarbeiten.md` | Ablauf beim Überarbeiten vorhandener Texte |
+| `references/ueberarbeiten.md` | Ablauf beim Überarbeiten vorhandener Texte und was kein Verräter ist |
 | `references/beispiele.md` | Vorher-Nachher-Paare für Überarbeitungen |
 | `references/oesterreichisch.md` | Wortliste, Grammatik und Ausnahmen, zugleich Datenquelle des Prüfskripts |
 | `references/artefakte.md` | Reste fremder Chatbots, die beim Überarbeiten entfernt werden |
@@ -88,7 +88,7 @@ Sind andere Stil-Skills mit eigenen Regeln für deutsche Texte installiert, deak
 
 ## Prüfskript
 
-Das Skript meldet Muster wie Gedankenstriche, Spannen mit Strich, Kontrastfiguren, Doppelpunkt-Pointen, bundesdeutsche Wörter, gemischte Anführungszeichen, Inline-Header-Listen und Reste fremder Werkzeuge. Treffer sind Hinweise, keine Urteile.
+Das Skript meldet Muster wie Gedankenstriche, Spannen mit Strich, Kontrastfiguren, Doppelpunkt-Pointen, Stichwortlisten ohne Verb vor einem Doppelpunkt, bundesdeutsche Wörter, gemischte Anführungszeichen, Inline-Header-Listen und Reste fremder Werkzeuge. Treffer sind Hinweise, keine Urteile.
 
 ```bash
 python3 plugins/at-unsloop/skills/at-unsloop/scripts/pruefen.py text.md
@@ -121,4 +121,4 @@ MIT, siehe `LICENSE`.
 
 ## Stand
 
-November 2026.
+Dezember 2026.

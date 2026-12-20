@@ -44,6 +44,20 @@ Nachher:
 
 Warum besser: Eine kurze Nachricht braucht keine Liste mit fetten Schlagwörtern und keine Emojis. „Im Plan“ ersetzt das englische „on track“, und „starten“ ersetzt das ausweichende „dient als“. „Meeting“ bleibt, weil das Wort in Österreich geläufig ist.
 
+## Kontaktabsatz mit Stichwortliste
+
+Vorher:
+
+<!-- pruefen:aus -->
+> Angebot, Rückfrage zur Rechnung oder ein Termin vor Ort: Schreiben Sie uns gerne über das Kontaktformular.
+<!-- pruefen:an -->
+
+Nachher:
+
+> Wenn Sie ein Angebot einholen, eine Rechnung klären oder einen Termin vor Ort vereinbaren möchten, schreiben Sie uns über das Kontaktformular.
+
+Warum besser: Im Vorher-Text stehen drei Hauptwörter vor dem Doppelpunkt, und kein Verb sagt, was mit ihnen geschehen soll. Die Glieder sind außerdem ungleich gebaut, das letzte hat einen Artikel, die ersten beiden nicht. Im Nachher-Text hat jedes Glied sein Verb, alle drei sind gleich gebaut, und der Satz trägt die Aufforderung selbst.
+
 ## Artikelabsatz mit aufgeblähter Bedeutung
 
 Vorher:

@@ -90,6 +90,32 @@ class Satzmuster(unittest.TestCase):
         self.assertIn("doppelpunkt-pointe", regeln("Wir haben getestet. Das Ergebnis: alles gut."))
         self.assertEqual(regeln("Die Ergebnisse der Prüfung sind gut."), set())
 
+    def test_stichwortliste(self):
+        self.assertIn("stichwortliste", regeln(
+            "Angebot, Rückfrage zur Rechnung oder ein Termin vor Ort: Schreiben Sie uns über das Formular."))
+        self.assertIn("stichwortliste", regeln(
+            "Danke für Ihr Interesse. Rückfrage oder Reklamation: Melden Sie sich bei uns."))
+
+    def test_stichwortliste_mit_verb(self):
+        self.assertEqual(regeln(
+            "Wenn Sie ein Angebot einholen oder eine Rechnung klären möchten, schreiben Sie uns."), set())
+        self.assertEqual(regeln("Planen, bauen und betreiben: Das übernehmen wir für Sie."), set())
+        self.assertEqual(regeln("Wir haben drei Wünsche: Ruhe, Zeit und Geld."), set())
+
+    def test_stichwortliste_ausnahmen(self):
+        self.assertEqual(regeln("Kosten und Ablauf: Die Details folgen nächste Woche."), set())
+        self.assertEqual(regeln("Montag, Dienstag oder Mittwoch: geöffnet."), set())
+        self.assertEqual(regeln("Ort, Datum: Wien, 3. März 2026"), set())
+        self.assertEqual(regeln("Ob Umzug, Baby oder Zweitjob: Wir beraten Sie gern."), set())
+        self.assertEqual(regeln("- Kosten, Termine oder Ablauf: Die Details folgen."), set())
+        self.assertEqual(regeln("## Kosten, Termine oder Ablauf: Was gilt"), set())
+
+    def test_stichwortliste_umbrochener_satz(self):
+        self.assertEqual(regeln(
+            "Die Regeln gelten für jeden Text, auch als\nEntwurf oder Variante im Chat: Artikel, Berichte und Posts."), set())
+        self.assertIn("stichwortliste", regeln(
+            "Danke für Ihr Interesse.\nRückfrage oder Reklamation: Melden Sie sich bei uns."))
+
     def test_floskel_und_frage(self):
         self.assertIn("floskel", regeln("Kurz gesagt, es passt."))
         self.assertIn("floskel", regeln("Gerne! Der Bericht folgt."))
