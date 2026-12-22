@@ -80,7 +80,7 @@ git clone https://github.com/marcomarkl/at-unsloop.git
 cd at-unsloop/plugins/at-unsloop/skills && zip -r at-unsloop.zip at-unsloop -x '*/__pycache__/*'
 ```
 
-In ChatGPT öffnest du in der Seitenleiste „Plugins“, dann das „Plugin Directory“ und dort den Reiter „Skills“. Über „Create“ und „Upload from your computer“ lädst du das ZIP hoch. ChatGPT prüft den Skill zuerst, danach ist er in der Regel sofort verfügbar. Zeigt die Oberfläche einen Schalter zum Aktivieren, schaltest du ihn ein.
+In ChatGPT öffnest du in der Seitenleiste „Plugins“, dann das „Plugin Directory“ und dort den Reiter „Skills“. Über „Add“ und „Upload from your computer“ lädst du das ZIP hoch. ChatGPT prüft den Skill zuerst, danach ist er in der Regel sofort verfügbar. Zeigt die Oberfläche einen Schalter zum Aktivieren, schaltest du ihn ein.
 
 Skills gibt es laut OpenAI in den Tarifen Business, Enterprise, Healthcare und Edu. In Arbeitsbereichen muss ein Admin das Hochladen von Skills erlauben. Damit das Prüfskript läuft, muss die Code-Ausführung aktiv sein. Ohne sie wirkt der Skill trotzdem, das Modell prüft dann von Hand.
 

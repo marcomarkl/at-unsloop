@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Worum es geht
 
-Dieses Repository ist ein Plugin mit einem einzigen Skill (`at-unsloop`) im offenen SKILL.md-Format. Der Skill enthält Schreibregeln für deutsche Texte, die weitergegeben werden: österreichisches Deutsch, keine Gedankenstriche, Ton und Form nach Zweck und Zielgruppe, keine maschinell wirkenden Muster. Er soll anbieterneutral in der Claude-App, in Cowork, in Claude Code, in Codex und in ChatGPT laufen. Ein Build-Schritt existiert nicht.
+Dieses Repository ist ein Plugin mit einem einzigen Skill (`at-unsloop`) im offenen SKILL.md-Format. Der Skill enthält Schreibregeln für deutsche Texte, die andere lesen sollen, auch als Entwurf: österreichisches Deutsch, keine Gedankenstriche, Ton und Form nach Zweck und Zielgruppe, keine maschinell wirkenden Muster. Er soll anbieterneutral in der Claude-App, in Cowork, in Claude Code, in Codex und in ChatGPT laufen. Ein Build-Schritt existiert nicht.
 
 ## Befehle
 
@@ -25,14 +25,14 @@ Exit-Codes des Skripts: 0 ohne Treffer, 1 mit Treffern, 2 bei Fehlern (fehlende 
 
 ## Aufbau, der sich erst über mehrere Dateien erschließt
 
-Zwei Ökosysteme teilen sich denselben Skill-Ordner, jedes mit eigenem Manifest und eigenem Marktplatz. Die ChatGPT-Desktop-App liest den Codex-Marktplatz, Arbeitsbereiche in ChatGPT können das Plugin direkt aus GitHub importieren. In ChatGPT im Browser wird für Einzelnutzer nur der Skill-Ordner als ZIP hochgeladen.
+Zwei Ökosysteme teilen sich denselben Skill-Ordner, jedes mit eigenem Manifest und eigenem Marktplatz. Die ChatGPT-Desktop-App liest den Codex-Marktplatz, Arbeitsbereiche in ChatGPT können das Plugin direkt aus GitHub importieren. In ChatGPT im Browser wird nur der Skill-Ordner als ZIP hochgeladen, laut OpenAI in den Tarifen Business, Enterprise, Healthcare und Edu.
 
 - Claude (Claude-App, Cowork und Claude Code): `.claude-plugin/marketplace.json` im Hauptordner und `plugins/at-unsloop/.claude-plugin/plugin.json`. Über das Claude-Konto installiert, gilt das Plugin auf allen Oberflächen. Über `claude plugin install` installiert, bleibt es lokal.
 - Codex und ChatGPT-Desktop-App: `.agents/plugins/marketplace.json` im Hauptordner und `plugins/at-unsloop/plugin.json` im Format „Agent Plugins“ (Schema `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, `additionalProperties: false`, erlaubt sind nur `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`).
 
 Beide Plugin-Manifeste tragen dieselben Angaben. Wer Version oder Beschreibung ändert, ändert beide. Beide finden den Skill über die Konvention `skills/<name>/SKILL.md`, ein `skills`-Feld braucht keines. Die Marktplätze verweisen mit `./plugins/at-unsloop` auf das Plugin. Ein Plugin direkt im Hauptordner (`"source": "./"`) bestätigt keine der beiden Dokumentationen.
 
-`SKILL.md` wird bei jedem Auslösen geladen, die Dateien in `references/` nur bei Bedarf. Deshalb gehören Details, Listen und Beispiele nach `references/`, nicht in `SKILL.md`. `README.md` und diese Datei sind nur für Menschen und werden vom Skill nicht geladen.
+`SKILL.md` wird bei jedem Auslösen geladen, die Dateien in `references/` nur bei Bedarf. Deshalb gehören Details, Listen und Beispiele nach `references/`, nicht in `SKILL.md`. `README.md` ist für Menschen gedacht, diese Datei für Claude Code. Der Skill lädt keine der beiden.
 
 Die Markdown-Tabellen in `references/` sind zugleich Daten des Prüfskripts, es gibt keine zweite Kopie im Code:
 
